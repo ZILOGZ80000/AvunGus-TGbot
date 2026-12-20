@@ -3,7 +3,7 @@ import asyncio
 from aiogram import Router, F
 from aiogram.filters import CommandStart,Command
 from aiogram.utils.keyboard import InlineKeyboardBuilder
-from aiogram.types import Message, CallbackQuery,FSInputFile,CommandObject
+from aiogram.types import Message, CallbackQuery,FSInputFile
 from aiogram.enums import ChatType
 
 from vars import *
@@ -217,6 +217,6 @@ async def auto_game_command(message: Message):
         await asyncio.sleep(1) 
     await message.answer("Достигнут лимит попыток ⏳")  # эта штука перестала выигровать
 @router.message(CommandStart(deep_link=True))
-async def start_game_command(message: Message, command: CommandObject):
+async def start_game_command(message: Message, command):
     if command.args == "auto_game":
         await auto_game_command(message)
